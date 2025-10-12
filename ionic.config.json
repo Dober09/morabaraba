@@ -1,0 +1,7 @@
+{
+  "name": "morabaraba",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
