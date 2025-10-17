@@ -1,12 +1,29 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { IonHeader, IonToolbar, IonTitle, IonContent,  IonButton, IonGrid, IonRow, IonCol,  IonIcon, IonLabel } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { gameControllerOutline, personCircleOutline, readerOutline, informationCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonLabel, IonIcon, IonCol, IonRow, IonButton, IonToolbar, IonTitle, IonContent, RouterLink,
+     IonGrid, IonHeader, RouterOutlet ],
 })
 export class HomePage {
-  constructor() {}
+  isModalOpen =false;
+  constructor() {
+    addIcons({
+      gameControllerOutline,
+      personCircleOutline,
+      readerOutline,
+      informationCircleOutline
+    });
+  }
+
+
+  setOpen(isOpen: boolean) {
+    this.isModalOpen = isOpen;
+  }
 }

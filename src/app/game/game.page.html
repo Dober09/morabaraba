@@ -1,0 +1,147 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-button fill="clear" slot="start" routerLink="/home">
+      <ion-icon name="arrow-back-outline" ></ion-icon>
+    </ion-button> 
+    <ion-title class="ion-text-center">Morabaraba</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+  
+
+  <ion-card-content>
+     
+   
+    <div class="game-container">
+  <!-- Header Section -->
+ 
+
+  <!-- Main Game Area -->
+  <div class="game-main">
+    <!-- Left Sidebar - Game Info -->
+    <aside class="game-sidebar left-sidebar">
+      <div class="game-info-card">
+        <aside class="game-sidebar right-sidebar">
+      <!-- Player Information -->
+      <div class="players-info">
+      
+        
+        <div class="player-card player-one-card" [class.active]="currentPlayer === '1'">
+          <div class="player-header">
+            <div class="player-avatar" [style.background-color]="getPlayerColor(1)">1</div>
+            <div class="player-details">
+              <h4>{{ getPlayerName(1) }}</h4>
+              <span class="player-status" [class.active]="currentPlayer === '1'">
+                {{ currentPlayer === '1' ? '🟢 Your Turn' : '⏳ Waiting' }}
+              </span>
+            </div>
+          </div>
+         
+        </div>
+
+      
+        
+      </div>
+    </aside>
+        
+      
+
+        <!-- Error Messages -->
+        <div class="error-display" *ngIf="errorMessage">
+          <div class="error-icon">⚠️</div>
+          <p class="error-text">{{ errorMessage }}</p>
+        </div>
+
+        <!-- Winner Announcement -->
+        <!-- <div class="winner-announcement" *ngIf="winner">
+          <div class="winner-content">
+            <div class="winner-icon">🏆</div>
+            <h3 class="winner-title">Victory!</h3>
+            <p class="winner-message">{{ getWinnerName() }} wins the game!</p>
+            <div class="winner-celebration">
+              <span>🎉</span>
+              <span>✨</span>
+              <span>🎊</span>
+            </div>
+            <button class="celebrate-btn" (click)="newGame()">
+              🎯 Play Again
+            </button>
+          </div>
+        </div>-->
+      </div> 
+
+      <!-- Quick Actions -->
+      
+    </aside>
+
+    <!-- Center - Game Canvas -->
+    <main class="game-center">
+      <div class="canvas-container">
+        <canvas #gameCanvas 
+                width="320" 
+                height="320" 
+                (click)="onCanvasClick($event)"
+                [class.game-active]="isGameActive && !winner"
+                [class.game-inactive]="!isGameActive || winner"
+                aria-label="Morabaraba game board. Click on intersections to place or move pieces."
+                tabindex="0">
+          Your browser does not support the canvas element.
+        </canvas>
+      </div>
+        <!-- Winner Announcement -->
+        <div class="winner-announcement" *ngIf="winner">
+          <div class="winner-content">
+            <div class="winner-icon">🏆</div>
+            <h3 class="winner-title">Victory!</h3>
+            <p class="winner-message">{{ getWinnerName() }} wins the game!</p>
+            <div class="winner-celebration">
+              <span>🎉</span>
+              <span>✨</span>
+              <span>🎊</span>
+            </div>
+            <button class="celebrate-btn" (click)="newGame()">
+              🎯 Play Again
+            </button>
+          </div>
+        </div>
+
+      <!-- Game Controls -->
+     
+    </main>
+
+     <aside class="game-sidebar left-sidebar">
+      <div class="game-info-card">
+    <!-- Right Sidebar - Statistics & Players -->
+    <aside class="game-sidebar">
+      <!-- Player Information -->
+      <div class="players-info">
+      
+       
+
+        <div class="player-card player-two-card" [class.active]="currentPlayer === '2'">
+          <div class="player-header">
+            <div class="player-avatar" [style.background-color]="getPlayerColor(2)">2</div>
+            <div class="player-details">
+              <h4>{{ getPlayerName(2) }}</h4>
+              <span class="player-status" [class.active]="currentPlayer === '2'">
+                {{ currentPlayer === '2' ? '🟢 Your Turn' : '⏳ Waiting' }}
+              </span>
+            </div>
+          </div>
+         
+        </div>
+      </div>
+    </aside>
+
+    </div>
+    </aside>
+  </div>
+
+ 
+  
+  </div>
+  </ion-card-content>
+</ion-card>
+</ion-content>

@@ -1,20 +1,61 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
+    <ion-title class="ion-text-center">
+      Morabaraba
     </ion-title>
-  </ion-toolbar>
+
+
+      <ion-button fill="clear" slot="end" routerLink="/account/sign-in">
+
+        <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+        <ion-label>sign in</ion-label>
+      </ion-button>
+    
+  </ion-toolbar> 
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-grid>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <!-- <img src="assets/morabaraba-logo.png" alt="Morabaraba Logo" style="max-width: 200px; height: auto; margin-top: 20px;"> -->
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <h2>Welcome to Morabaraba!</h2>
+        <p>Your ultimate destination for the classic board game.</p>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="block" routerLink="/game" color="primary">
+          Start Game
+          <ion-icon name="game-controller-outline" slot="start"></ion-icon> 
+        </ion-button>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="block" routerLink="rules"  color="secondary">
+          Game Rules
+          <ion-icon name="reader-outline" slot="start"></ion-icon> 
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+        </ion-button>
+      </ion-col>
+     
+    </ion-row>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <ion-button expand="block" routerLink="/home/about" color="tertiary">
+          About
+          <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid> 
+
+
+  <router-outlet></router-outlet> 
+ 
 </ion-content>
